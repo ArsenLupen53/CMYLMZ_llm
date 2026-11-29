@@ -16,9 +16,10 @@ for i in range(0, len(ids), STRIDE):
         break
     chunks.append(tok.decode(part))
 
-# Örtüşme olduğu için val'i rastgele değil, sondan ayır (sızıntı olmasın)
+# Örtüşme olduğu için val'i rastgele değil, sondan ayır; her parça sadece bir sonrakiyle
+# örtüştüğü için arada 1 parça atlamak sızıntıyı önlemeye yeter
 cut = int(len(chunks) * 0.9)
-for name, data in [("train.jsonl", chunks[:cut]), ("val.jsonl", chunks[cut + 8:])]:
+for name, data in [("train.jsonl", chunks[:cut]), ("val.jsonl", chunks[cut + 1:])]:
     with open(name, "w", encoding="utf-8") as f:
         for c in data:
             f.write(json.dumps({"text": c}, ensure_ascii=False) + "\n")
